@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<body>
+  <h1>メッセージ送信</h1>
+  <input id="msg" placeholder="メッセージ">
+  <button onclick="send()">送信</button>
+  <p id="result"></p>
+
+  <script>
+    async function send() {
+      const text = document.getElementById("msg").value;
+      const res = await fetch("/api/message", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ text })
+      });
+      const data = await res.json();
+      document.getElementById("result").innerText = data.response;
+    }
+  </script>
+</body>
+</html>
